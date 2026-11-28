@@ -361,6 +361,8 @@ export type StructureNode = {
   id: string;
   label: string;
   floorPlan?: StaticImageData;
+  /** Hidden from the UI but kept in the data (set to false to show again). */
+  hidden?: boolean;
   children?: StructureNode[] | Unit[];
 };
 
@@ -368,12 +370,25 @@ export const elunaStructure: StructureNode = {
   id: "eluna",
   label: "Eluna",
   children: [
-    { id: "m1", label: "M1", floorPlan: floorPlan_M1, children: unitsM1 },
-    { id: "m2", label: "M2", floorPlan: floorPlan_M2, children: unitsM2 },
+    {
+      id: "m1",
+      label: "M1",
+      floorPlan: floorPlan_M1,
+      hidden: true,
+      children: unitsM1,
+    },
+    {
+      id: "m2",
+      label: "M2",
+      floorPlan: floorPlan_M2,
+      hidden: true,
+      children: unitsM2,
+    },
     {
       id: "m3-m5",
       label: "M3-M5",
       floorPlan: floorPlan_M3,
+      hidden: true,
       children: unitsM3M5,
     },
     {

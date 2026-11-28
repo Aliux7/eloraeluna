@@ -46,7 +46,9 @@ const renderFloorHeader = (label: string) => {
 };
 
 const MapSection = () => {
-  const structureChildren = elunaStructure.children as StructureNode[];
+  const structureChildren = (elunaStructure.children as StructureNode[]).filter(
+    (node) => !node.hidden,
+  );
   const [elunaElora, setElunaElora] = useState(true);
   const [selectedChild, setSelectedChild] = useState<StructureNode>(
     structureChildren[structureChildren.length - 1],
@@ -109,7 +111,7 @@ const MapSection = () => {
         <div className="flex justify-between items-center w-full gap-5 sm:gap-10 lg:gap-28">
           <FadeSlide
             onClick={() => setElunaElora(true)}
-            className={`${elunaElora ? "border-[#9D7958]" : "hover:border-[#9D7958] border-[#202020]/50"} relative group border h-10 sm:h-18 w-full flex justify-center items-center cursor-pointer duration-200 transition-all ease-in-out`}
+            className={`${elunaElora ? "border-[#9D7958]" : "hover:border-[#9D7958] border-[#202020]/50"} relative group border h-10 sm:h-18 w-full flex justify-center items-center cursor-pointer transition-colors duration-200 ease-in-out`}
           >
             {elunaElora ? (
               <Image
@@ -135,7 +137,7 @@ const MapSection = () => {
           </FadeSlide>
           <FadeSlide
             onClick={() => setElunaElora(false)}
-            className={`${!elunaElora ? "border-[#9D7958]" : "hover:border-[#9D7958] border-[#1D2025]/50"} relative group border w-full flex justify-center items-center opacity-30 h-10 sm:h-18 cursor-pointer transition-all duration-200 ease-in-out`}
+            className={`${!elunaElora ? "border-[#9D7958]" : "hover:border-[#9D7958] border-[#1D2025]/50"} relative group border w-full flex justify-center items-center h-10 sm:h-18 cursor-pointer transition-colors duration-200 ease-in-out`}
           >
             {!elunaElora ? (
               <div className="flex justify-center items-center gap-3">
@@ -251,7 +253,7 @@ const MapSection = () => {
                     </button>
                   </FadeSlide> */}
 
-                  {/* <FadeSlide
+                {/* <FadeSlide
                     className={`overflow-auto transition-all duration-300 ease-in-out pl-16 ${openIndex === 0 ? "opacity-100 mt-3" : "max-h-0 opacity-0"}`}
                   >
                     {units.map((unit) => (
@@ -274,7 +276,9 @@ const MapSection = () => {
                     <div key={node.id} className="py-3">
                       <FadeSlide>
                         <button
-                          onClick={() => setOpenFloorId(isOpen ? null : node.id)}
+                          onClick={() =>
+                            setOpenFloorId(isOpen ? null : node.id)
+                          }
                           aria-expanded={isOpen}
                           className="w-full flex justify-between items-center text-left border-b border-white cursor-pointer"
                         >
@@ -289,31 +293,35 @@ const MapSection = () => {
                         </button>
                       </FadeSlide>
 
-                      <FadeSlide
-                        className={`overflow-auto transition-all duration-300 ease-in-out pl-16 grid grid-cols-2 grid-flow-col gap-x-4 ${isOpen ? "opacity-100 mt-3" : "max-h-0 opacity-0"}`}
-                        style={{
-                          gridTemplateRows: `repeat(${Math.ceil(floorUnits.length / 2)}, auto)`,
-                        }}
-                      >
-                        {floorUnits.map((unit) => {
-                          const isActive = activeUnit === unit;
-                          return (
-                            <button
-                              key={unit.index}
-                              onClick={() => selectUnit(node, unit)}
-                              className={`${isActive ? "bg-[#AA7A56]" : "bg-transparent hover:bg-white/5"} w-full flex justify-start items-center text-left border-b border-white cursor-pointer px-3 py-3 gap-2  text-white 2xl:text-lg`}
-                            >
-                              <div
-                                className={`${isActive ? "bg-white text-[#AA7A56]" : "bg-[#AA7A56] text-white"} size-6 flex justify-center items-center rounded-full`}
+                      {/* FadeSlide animates opacity/transform itself; the CSS
+                          collapse transition lives on an inner div so the two don't fight. */}
+                      <FadeSlide>
+                        <div
+                          className={`overflow-auto transition-all duration-300 ease-in-out pl-16 grid grid-cols-2 grid-flow-col gap-x-4 ${isOpen ? "opacity-100 mt-3" : "max-h-0 opacity-0"}`}
+                          style={{
+                            gridTemplateRows: `repeat(${Math.ceil(floorUnits.length / 2)}, auto)`,
+                          }}
+                        >
+                          {floorUnits.map((unit) => {
+                            const isActive = activeUnit === unit;
+                            return (
+                              <button
+                                key={unit.index}
+                                onClick={() => selectUnit(node, unit)}
+                                className={`${isActive ? "bg-[#AA7A56]" : "bg-transparent hover:bg-white/5"} w-full flex justify-start items-center text-left border-b border-white cursor-pointer px-3 py-3 gap-2  text-white 2xl:text-lg`}
                               >
-                                <span className="translate-px text-xs font-medium">
-                                  {unit.index}
-                                </span>
-                              </div>
-                              <span className="pt-1">UNIT {unit.code}</span>
-                            </button>
-                          );
-                        })}
+                                <div
+                                  className={`${isActive ? "bg-white text-[#AA7A56]" : "bg-[#AA7A56] text-white"} size-6 flex justify-center items-center rounded-full`}
+                                >
+                                  <span className="translate-px text-xs font-medium">
+                                    {unit.index}
+                                  </span>
+                                </div>
+                                <span className="pt-1">UNIT {unit.code}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </FadeSlide>
                     </div>
                   );
